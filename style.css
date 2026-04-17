@@ -1,0 +1,290 @@
+:root {
+    --bg-color: #f4ece1;
+    --accent-red: #b31d2d;
+    }
+    body {
+    background-color: var(--bg-color);
+    font-family: 'Courier New', Courier, monospace; /* Estilo máquina de escribir */
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* --- ANIMACIÓN DEL SOBRE --- */
+.envelope-wrapper {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #e0d4c3;
+    border: 2px solid var(--accent-red);
+}
+
+.front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.heart {
+    width: 50px;
+    height: 50px;
+    background: var(--accent-red);
+    clip-path: path('M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z');
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* --- CONTENIDO OCULTO --- */
+.main-content {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 1s ease-out;
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.main-content.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- ESTILO POLAROID --- */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin: 50px 0;
+}
+
+.polaroid {
+    background: white;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transform: rotate(var(--angle));
+    transition: 0.3s;
+}
+
+.polaroid:hover {
+    transform: scale(1.05) rotate(0deg);
+    z-index: 5;
+}
+
+.polaroid img {
+    width: 200px;
+    height: 250px;
+    object-fit: cover;
+}
+.long-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 60px 20px;
+    align-items: center;
+}
+
+.message-block {
+    max-width: 600px;
+    padding: 40px;
+    border: 4px solid #000;
+    box-shadow: 15px 15px 0px #ff0000; /* Sombra roja sólida (Maximalista) */
+    background-color: #fff;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    position: relative;
+}
+
+.block-1 {
+    transform: rotate(-1deg);
+    border-color: #0000ff; /* Borde azul */
+}
+
+.block-2 {
+    transform: rotate(2deg);
+    background-color: #0000ff; /* Fondo azul */
+    color: #fff;
+    border-color: #ff0000;
+}
+
+.highlight {
+    margin-top: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    background: #ff0000;
+    color: white;
+    display: inline-block;
+    padding: 5px 10px;
+}
+/* Esto ajusta el diseño para celulares */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.5rem; /* Título más pequeño */
+    }
+    .gallery {
+        flex-direction: column; /* Fotos una debajo de otra */
+        align-items: center;
+    }
+    .polaroid img {
+        width: 80vw; /* Que la foto ocupe casi todo el ancho del cel */
+        height: auto;
+    }
+    .message-block {
+        width: 85%;
+        padding: 20px;
+    }
+}
+.message-block {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.message-block.reveal {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--rotation)); /* Mantiene el estilo bizarro */
+}
+
+/* Asignamos una rotación diferente a cada bloque para el estilo maximalista */
+.block-1 { --rotation: -1deg; }
+.block-2 { --rotation: 2deg; }
+.secret-button-container {
+    text-align: center;
+    margin: 50px 0;
+}
+
+#loveButton {
+    background: #ff0000;
+    color: #fff;
+    padding: 20px 40px;
+    font-size: 1.5rem;
+    font-family: 'Arial Black', sans-serif;
+    border: 5px solid #0000ff;
+    cursor: pointer;
+    box-shadow: 10px 10px 0px #000;
+    transition: 0.2s;
+}
+
+#loveButton:active {
+    transform: translate(5px, 5px);
+    box-shadow: 5px 5px 0px #000;
+}
+
+/* Frases que flotan por la pantalla */
+.floating-phrase {
+    position: fixed;
+    pointer-events: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #0000ff;
+    opacity: 0.6;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+/* Efecto raspadito para fotos */
+.polaroid img {
+    filter: blur(15px) grayscale(100%);
+    transition: filter 0.5s ease;
+}
+
+.polaroid:hover img {
+    filter: blur(0) grayscale(0%);
+}
+.mega-heart-section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0000ff; /* Fondo azul vibrante */
+}
+
+.heart-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+}
+
+.giant-heart {
+    background-color: #ff0000; /* Rojo eléctrico */
+    height: 250px;
+    width: 250px;
+    position: relative;
+    transform: rotate(-45deg);
+    animation: heartbeat 0.8s infinite;
+    cursor: pointer;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.5s ease;
+}
+
+.giant-heart::before,
+.giant-heart::after {
+    content: "";
+    background-color: #ff0000;
+    border-radius: 50%;
+    height: 250px;
+    width: 250px;
+    position: absolute;
+}
+
+.giant-heart::before {
+    top: -125px;
+    left: 0;
+}
+
+.giant-heart::after {
+    left: 125px;
+    top: 0;
+}
+
+/* Animación del latido */
+@keyframes heartbeat {
+    0% { transform: rotate(-45deg) scale(1); }
+    20% { transform: rotate(-45deg) scale(1.1); }
+    40% { transform: rotate(-45deg) scale(1.2); }
+    100% { transform: rotate(-45deg) scale(1); }
+}
+
+/* El texto dentro del corazón */
+.heart-text {
+    transform: rotate(45deg); /* Enderezar el texto */
+    color: white;
+    text-align: center;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 1.2rem;
+    z-index: 10;
+    opacity: 0; /* Oculto al inicio */
+    transition: opacity 0.5s ease;
+    padding: 20px;
+}
+
+/* Interacción: Al pasar el mouse, el corazón se detiene y muestra el texto */
+.giant-heart:hover {
+    animation-play-state: paused;
+    transform: rotate(-45deg) scale(1.5);
+}
+
+.giant-heart:hover .heart-text {
+    opacity: 1;
+}
